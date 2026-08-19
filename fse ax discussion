@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSE 운영 지원 Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-indigo-600 p-2 rounded-lg">
+                        <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight">FSE 운영 지원 Portal</span>
+                        <span class="text-xs text-indigo-400 block font-medium">주재원(FSE) 운영 자동화 & 포지션 효율화 시스템</span>
+                    </div>
+                </div>
+                
+                <!-- Nav Tabs -->
+                <nav class="hidden md:flex space-x-1" id="nav-tabs">
+                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 rounded-md text-sm font-medium transition text-white bg-indigo-600 flex items-center space-x-2">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>대시보드</span>
+                    </button>
+                    <button onclick="switchTab('rotation')" id="nav-rotation" class="nav-btn px-4 py-2 rounded-md text-sm font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white flex items-center space-x-2">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>로테이션 심의 자동화</span>
+                    </button>
+                    <button onclick="switchTab('efficiency')" id="nav-efficiency" class="nav-btn px-4 py-2 rounded-md text-sm font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white flex items-center space-x-2">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        <span>포지션 효율화</span>
+                    </button>
+                    <button onclick="switchTab('chatbot')" id="nav-chatbot" class="nav-btn px-4 py-2 rounded-md text-sm font-medium transition text-slate-300 hover:bg-slate-800 hover:text-white flex items-center space-x-2">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                        <span>파견전 준비 챗봇</span>
+                    </button>
+                </nav>
+
+                <div class="flex items-center space-x-3">
+                    <div class="text-right hidden sm:block">
+                        <span class="text-xs text-slate-400 block">글로벌HR 운영팀</span>
+                        <span class="text-sm font-semibold">김관리 매니저</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold text-sm">
+                        HR
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation -->
+        <div class="md:hidden flex overflow-x-auto bg-slate-800 p-2 space-x-1 text-xs">
+            <button onclick="switchTab('dashboard')" class="nav-btn-m px-3 py-1.5 rounded whitespace-nowrap bg-indigo-600 text-white">대시보드</button>
+            <button onclick="switchTab('rotation')" class="nav-btn-m px-3 py-1.5 rounded whitespace-nowrap text-slate-300">로테이션 심의</button>
+            <button onclick="switchTab('efficiency')" class="nav-btn-m px-3 py-1.5 rounded whitespace-nowrap text-slate-300">포지션 효율화</button>
+            <button onclick="switchTab('chatbot')" class="nav-btn-m px-3 py-1.5 rounded whitespace-nowrap text-slate-300">파견 준비 챗봇</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <div id="tab-dashboard" class="tab-content active space-y-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 rounded-2xl p-6 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold">FSE 운영 지원 Portal 현황 대시보드</h1>
+                    <p class="text-indigo-100 mt-1 text-sm">로테이션 자동 심의, 포지션 현지화 진단 및 FSE 파견 준비 상태를 한눈에 관리하세요.</p>
+                </div>
+                <button onclick="switchTab('rotation')" class="bg-white text-indigo-700 font-semibold px-4 py-2.5 rounded-xl text-sm shadow hover:bg-slate-100 transition whitespace-nowrap">
+                    신규 심의 진행하기 &rarr;
+                </button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">총 운영 FSE(주재원)</p>
+                            <h3 class="text-2xl font-bold text-slate-900 mt-1">142 명</h3>
+                        </div>
+                        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3 flex items-center gap-1">
+                        <span class="text-emerald-600 font-semibold">↑ 4명</span> 전분기 대비 증감
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">심의 대기 건수</p>
+                            <h3 class="text-2xl font-bold text-amber-600 mt-1">12 건</h3>
+                        </div>
+                        <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
+                            <i data-lucide="clock" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        대체파견 4건 / 연장 5건 / 귀임 3건
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">현지화 권고 포지션</p>
+                            <h3 class="text-2xl font-bold text-emerald-600 mt-1">18 개</h3>
+                        </div>
+                        <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
+                            <i data-lucide="trending-down" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        인건비 절감 예상: <span class="font-semibold text-slate-700">약 14.2억원/년</span>
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">파견 준비중 인원</p>
+                            <h3 class="text-2xl font-bold text-indigo-600 mt-1">8 명</h3>
+                        </div>
+                        <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+                            <i data-lucide="plane" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">
+                        챗봇 준비 완료율 평균 <span class="font-semibold text-indigo-600">85%</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Access Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 심의 현황 리스트 요약 -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                            <i data-lucide="file-check" class="w-5 h-5 text-indigo-600"></i>
+                            FSE 로테이션 자동 심의 진행 현황
+                        </h2>
+                        <button onclick="switchTab('rotation')" class="text-xs font-semibold text-indigo-600 hover:underline">전체보기 &rarr;</button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl hover:bg-slate-100 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-100 text-blue-700">연장심의</span>
+                                <div>
+                                    <p class="font-semibold text-slate-800 text-sm">홍길동 차장 (미국 법인 / 마케팅)</p>
+                                    <p class="text-xs text-slate-500">파견기간: 2023.03 ~ 2026.02 (3년 경과)</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                                    AI 추천: 연장 승인 (88점)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl hover:bg-slate-100 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-100 text-purple-700">귀임/대체</span>
+                                <div>
+                                    <p class="font-semibold text-slate-800 text-sm">김철수 부장 (베트남 법인 / 생산)</p>
+                                    <p class="text-xs text-slate-500">파견기간: 2021.09 ~ 2026.08 (5년 경과)</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                    AI 추천: 현지화 권고 (92점)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl hover:bg-slate-100 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-100 text-indigo-700">신규대체</span>
+                                <div>
+                                    <p class="font-semibold text-slate-800 text-sm">이영희 과장 (독일 법인 / R&D)</p>
+                                    <p class="text-xs text-slate-500">후임자: 박민수 대리 (국내 R&D센터)</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    AI 추천: 파견 적격 (81점)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 챗봇 온보딩 지원 현황 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-4">
+                            <i data-lucide="bot" class="w-5 h-5 text-indigo-600"></i>
+                            FSE 파견전 준비 챗봇
+                        </h2>
+                        <div class="bg-slate-50 p-4 rounded-xl space-y-3">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span>비자 발급 준비율</span>
+                                <span class="text-indigo-600">90% 완료</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-indigo-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+
+                            <div class="flex justify-between text-xs font-semibold pt-2">
+                                <span>주거계약/이삿짐 사전체크</span>
+                                <span class="text-indigo-600">65% 완료</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-indigo-600 h-2 rounded-full" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="switchTab('chatbot')" class="mt-6 w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium text-sm transition flex items-center justify-center gap-2">
+                        <span>파견 준비 챗봇 바로가기</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: ROTATION REVIEW ==================== -->
+        <div id="tab-rotation" class="tab-content space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900">1. FSE 로테이션 심의 자동화</h1>
+                    <p class="text-sm text-slate-500 mt-1">체류기간, 성과, 현지 인력 육성도, 비용효율성 데이터를 기반으로 AI가 심의 결과를 자동 산출합니다.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 text-xs font-semibold rounded-lg border border-indigo-200">전체 (12)</button>
+                    <button class="px-3 py-1.5 bg-white text-slate-600 text-xs font-medium rounded-lg border border-slate-200">연장심의 (5)</button>
+                    <button class="px-3 py-1.5 bg-white text-slate-600 text-xs font-medium rounded-lg border border-slate-200">대체파견 (4)</button>
+                    <button class="px-3 py-1.5 bg-white text-slate-600 text-xs font-medium rounded-lg border border-slate-200">귀임심의 (3)</button>
+                </div>
+            </div>
+
+            <!-- 심의 안건 목록 테이블 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500 font-semibold">
+                            <tr>
+                                <th class="p-4">대상자/법인</th>
+                                <th class="p-4">구분</th>
+                                <th class="p-4">체류기간</th>
+                                <th class="p-4">AI 종합점수</th>
+                                <th class="p-4">AI 심의 권고안</th>
+                                <th class="p-4">결재 상태</th>
+                                <th class="p-4 text-center">상세 검토</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <!-- Item 1 -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4">
+                                    <div class="font-bold text-slate-800">홍길동 차장</div>
+                                    <div class="text-xs text-slate-500">미국법인 · 마케팅팀</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-2.5 py-1 bg-blue-100 text-blue-700 rounded-md font-medium text-xs">연장 심의</span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="font-medium text-slate-700">3년차</span>
+                                    <span class="text-xs text-slate-400 block">(2023.03 ~)</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-12 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 88%"></div>
+                                        </div>
+                                        <span class="font-bold text-emerald-600">88점</span>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                                        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> 1년 연장 적합
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="text-xs text-amber-600 bg-amber-50 px-2 py-1 rounded font-medium">1차 결재 완료</span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button onclick="openModal('홍길동')" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded-lg text-xs font-semibold transition">
+                                        AI 분석 리포트
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Item 2 -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4">
+                                    <div class="font-bold text-slate-800">김철수 부장</div>
+                                    <div class="text-xs text-slate-500">베트남법인 · 생산공장</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-2.5 py-1 bg-purple-100 text-purple-700 rounded-md font-medium text-xs">귀임/대체</span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="font-medium text-slate-700">5년차</span>
+                                    <span class="text-xs text-slate-400 block">(2021.09 ~)</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-12 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-amber-500 h-2 rounded-full" style="width: 92%"></div>
+                                        </div>
+                                        <span class="font-bold text-amber-600">92점</span>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                                        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> 현지화(귀임) 권고
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded font-medium">심의 대기</span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button onclick="openModal('김철수')" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded-lg text-xs font-semibold transition">
+                                        AI 분석 리포트
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Item 3 -->
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="p-4">
+                                    <div class="font-bold text-slate-800">이영희 과장</div>
+                                    <div class="text-xs text-slate-500">독일법인 · R&D 센터</div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="px-2.5 py-1 bg-indigo-100 text-indigo-700 rounded-md font-medium text-xs">대체 파견</span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="font-medium text-slate-700">신규 파견 예정</span>
+                                    <span class="text-xs text-slate-400 block">(후임: 박민수)</span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-12 bg-slate-200 rounded-full h-2">
+                                            <div class="bg-blue-500 h-2 rounded-full" style="width: 81%"></div>
+                                        </div>
+                                        <span class="font-bold text-blue-600">81점</span>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">
+                                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> 대체파견 승인 적격
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <span class="text-xs text-emerald-600 bg-emerald-50 px-2 py-1 rounded font-medium">최종 승인 완료</span>
+                                </td>
+                                <td class="p-4 text-center">
+                                    <button onclick="openModal('이영희')" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-slate-600 rounded-lg text-xs font-semibold transition">
+                                        AI 분석 리포트
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: POSITION EFFICIENCY ==================== -->
+        <div id="tab-efficiency" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h1 class="text-xl font-bold text-slate-900">2. FSE 현 포지션 효율화 검토</h1>
+                <p class="text-sm text-slate-500 mt-1">글로벌 법인별 FSE 포지션의 필요성, 현지 인력 대체 가능성, 인건비 대비 기여도를 종합 진단합니다.</p>
+            </div>
+
+            <!-- Quadrant / Analytics View -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 사분면 진단 매트릭스 시각화 시안 -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="font-bold text-slate-800">포지션 진단 매트릭스 (전략적 중요도 vs 현지화 가능성)</h2>
+                        <span class="text-xs text-slate-400">기준: 2026년 상반기 평가 데이터</span>
+                    </div>
+                    
+                    <div class="relative w-full h-80 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between">
+                        <!-- Quad Lines -->
+                        <div class="absolute inset-x-0 top-1/2 border-b border-dashed border-slate-300"></div>
+                        <div class="absolute inset-y-0 left-1/2 border-r border-dashed border-slate-300"></div>
+
+                        <!-- Quad Labels -->
+                        <div class="flex justify-between text-xs font-bold text-slate-400">
+                            <span>[Zone 1] FSE 필수 유지구역</span>
+                            <span>[Zone 2] 현지화 핵심 추진구역 (효율화 대상)</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400">
+                            <span>[Zone 3] 포지션 재검토/통폐합</span>
+                            <span>[Zone 4] 현지 채용 전환구역</span>
+                        </div>
+
+                        <!-- Floating Dots representing Positions -->
+                        <div class="absolute top-12 left-1/4 bg-indigo-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow cursor-pointer hover:scale-105 transition" title="미국 법인장">
+                            미국 법인장 (파견)
+                        </div>
+                        <div class="absolute top-16 right-1/4 bg-amber-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow cursor-pointer hover:scale-105 transition animate-pulse" title="베트남 생산총괄">
+                            베트남 생산총괄 (현지화 권고!)
+                        </div>
+                        <div class="absolute bottom-16 right-1/3 bg-emerald-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow cursor-pointer hover:scale-105 transition" title="중국 재무실장">
+                            중국 재무 (현지인 전환 완료)
+                        </div>
+                        <div class="absolute bottom-20 left-1/3 bg-indigo-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow cursor-pointer hover:scale-105 transition" title="독일 R&D 리드">
+                            독일 R&D 리드 (파견)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 포지션 효율화 제안 리스트 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h2 class="font-bold text-slate-800 mb-4">우선 효율화 권고 포지션</h2>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm text-slate-800">베트남 공장 관리팀장</span>
+                                    <span class="text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">현지화 High</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">현지 부팀장 역량 성숙도 90% 달성. FSE 귀임 시 연간 약 2.1억원 절감 예상.</p>
+                            </div>
+
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm text-slate-800">인니 물류 운영자</span>
+                                    <span class="text-xs font-semibold text-slate-600 bg-slate-200 px-2 py-0.5 rounded">포지션 축소</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">싱가포르 거점 물류 시스템 통합에 따라 FSE 파견 필요성 감소.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="w-full mt-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition">
+                        포지션 효율화 시뮬레이션 실행
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 4: ONBOARDING CHATBOT ==================== -->
+        <div id="tab-chatbot" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h1 class="text-xl font-bold text-slate-900">3. FSE 파견 예정자 파견전 준비 안내 챗봇</h1>
+                <p class="text-sm text-slate-500 mt-1">비자 발급, 주거 지원 규정, 이삿짐 수송, 자녀 학비 보조 등 FSE 파견전 필수 준비사항을 24시간 인공지능이 안내합니다.</p>
+            </div>
+
+            <!-- Chatbot Interface -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden flex flex-col h-[550px]">
+                <!-- Chat Header -->
+                <div class="bg-indigo-700 p-4 text-white flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                            <i data-lucide="bot" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm">FSE-Mate (파견 준비 헬퍼)</h3>
+                            <span class="text-xs text-indigo-200 flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> 실시간 응답 가능
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-indigo-800 px-3 py-1 rounded-full border border-indigo-500">이영희 과장 (독일 파견 예정)</span>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chat-box" class="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-50 text-sm">
+                    <!-- Bot Welcome Message -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                            AI
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 max-w-lg space-y-2">
+                            <p class="font-semibold text-slate-800">안녕하세요, 이영희 과장님! 🎉 독일 법인 R&D 센터 파견을 축하드립니다.</p>
+                            <p class="text-slate-600">출국 예정일까지 <strong>D-45일</strong> 남았습니다. 궁금하신 준비 항목을 선택하시거나 질문을 입력해 주세요.</p>
+                            
+                            <!-- Quick Buttons -->
+                            <div class="pt-2 flex flex-wrap gap-1.5">
+                                <button onclick="sendQuickMsg('독일 주재원 비자 필요 서류 가이드')" class="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-medium border border-indigo-200 transition">
+                                    📋 비자 서류 안내
+                                </button>
+                                <button onclick="sendQuickMsg('주거비 지원 한도 및 집 구하기 규정')" class="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-medium border border-indigo-200 transition">
+                                    🏠 주거지원 규정
+                                </button>
+                                <button onclick="sendQuickMsg('이사화물 지원 기준과 협력업체')" class="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-medium border border-indigo-200 transition">
+                                    📦 이삿짐 지원
+                                </button>
+                                <button onclick="sendQuickMsg('자녀 학비 지원 신청 절차')" class="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-medium border border-indigo-200 transition">
+                                    🎓 자녀 학비 지원
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="p-3 bg-white border-t border-slate-200 flex items-center space-x-2">
+                    <input type="text" id="chat-input" onkeypress="handleKeyPress(event)" placeholder="파견 준비 관련 궁금한 점을 입력하세요 (예: 비자 발급 소요 기간이 얼마나 걸리나요?)" class="flex-grow px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                    <button onclick="sendMessage()" class="p-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: AI Review Report Details -->
+    <div id="report-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-900" id="modal-title">AI 로테이션 심의 상세 리포트</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm" id="modal-body">
+                <!-- Content generated via JS -->
+            </div>
+
+            <div class="flex justify-end space-x-2 pt-3 border-t border-slate-100">
+                <button onclick="closeModal()" class="px-4 py-2 bg-slate-100 text-slate-700 rounded-xl font-medium hover:bg-slate-200 text-xs">닫기</button>
+                <button onclick="alert('결재 요청이 승인권자에게 전송되었습니다.'); closeModal();" class="px-4 py-2 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 text-xs">AI 추천안으로 결재 승인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script for Tab Switch & Dynamic Interactions -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Remove active classes from buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-slate-300');
+            });
+
+            // Show selected tab
+            document.getElementById('tab-' + tabId).classList.add('active');
+            // Highlight selected nav button
+            const activeNav = document.getElementById('nav-' + tabId);
+            if (activeNav) {
+                activeNav.classList.add('bg-indigo-600', 'text-white');
+                activeNav.classList.remove('text-slate-300');
+            }
+        }
+
+        // Modal Handler
+        function openModal(name) {
+            const modal = document.getElementById('report-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+
+            title.innerText = `${name} FSE 로테이션 자동 심의 종합 리포트`;
+
+            if(name === '홍길동') {
+                body.innerHTML = `
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <span class="text-xs font-bold text-blue-700 block">AI 권고 사항</span>
+                        <p class="font-bold text-slate-800 text-base mt-0.5">1년 연장 승인 권고 (종합 점수: 88/100)</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <span class="text-slate-500">최근 3년 정량 성과</span>
+                            <p class="font-bold text-slate-800 mt-1">S / A / A (상위 5%)</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <span class="text-slate-500">현지 인력 육성 지수</span>
+                            <p class="font-bold text-slate-800 mt-1">75점 (후임자 육성 진행중)</p>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-semibold text-xs text-slate-700">심의 상세 이유:</span>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            미국 신규 마케팅 캠페인의 성공적인 안착을 위해 1년간의 추가 체류가 필수적임. 현지 대리급 인력의 승진 예정 시점(2027년)과 맞춰 1년 연장 후 이관하는 것이 조직 안정성에 최적임.
+                        </p>
+                    </div>
+                `;
+            } else if(name === '김철수') {
+                body.innerHTML = `
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-100">
+                        <span class="text-xs font-bold text-amber-700 block">AI 권고 사항</span>
+                        <p class="font-bold text-slate-800 text-base mt-0.5">귀임 및 현지 직책자 승계 권고 (종합 점수: 92/100)</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <span class="text-slate-500">체류 기간</span>
+                            <p class="font-bold text-slate-800 mt-1">5년 (최대 권고 기간 도달)</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg">
+                            <span class="text-slate-500">현지인 대체 가능성</span>
+                            <p class="font-bold text-emerald-600 mt-1">94% (대체 인력 준비완료)</p>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-semibold text-xs text-slate-700">심의 상세 이유:</span>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            베트남 공장 생산 라인 안정화가 완료되었으며, 현지 수석 엔지니어(Nguyen A)가 부공장장 직무를 완수하고 있어 주재원 대체가 가능함. 귀임 시 연간 약 2.5억원의 체비비 절감 효과 발생.
+                        </p>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                        <span class="text-xs font-bold text-indigo-700 block">AI 권고 사항</span>
+                        <p class="font-bold text-slate-800 text-base mt-0.5">신규 대체 파견 적격 (종합 점수: 81/100)</p>
+                    </div>
+                    <div class="space-y-1 text-xs">
+                        <p class="text-slate-600">독일 R&D 센터 핵심 프로젝트 이관을 위한 적격 후보자 파견 심의 건입니다.</p>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('report-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Chatbot Interaction Handler
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendUserMsg(text);
+            input.value = '';
+
+            // Simulate Bot Response
+            setTimeout(() => {
+                generateBotResponse(text);
+            }, 800);
+        }
+
+        function sendQuickMsg(text) {
+            appendUserMsg(text);
+            setTimeout(() => {
+                generateBotResponse(text);
+            }, 600);
+        }
+
+        function appendUserMsg(text) {
+            const chatBox = document.getElementById('chat-box');
+            const msgHtml = `
+                <div class="flex items-start justify-end space-x-3">
+                    <div class="bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-sm max-w-lg text-sm">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            chatBox.insertAdjacentHTML('beforeend', msgHtml);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function generateBotResponse(prompt) {
+            const chatBox = document.getElementById('chat-box');
+            let responseText = "";
+
+            if (prompt.includes("비자") || prompt.includes("서류")) {
+                responseText = `
+                    <strong>[독일 주재원 비자(Work Permit) 준비 가이드]</strong><br><br>
+                    파견 예정자분께 필요한 비자 서류 안내입니다:<br>
+                    1. 여권 사본 (유효기간 1년 이상 남음)<br>
+                    2. 파견 명령서 & 재직증명서 (HR 지원 완료)<br>
+                    3. 학위증명서 (아포스티유 공증 필요)<br>
+                    4. 현지 거주지 증명서<br><br>
+                    👉 <em>비자 수속 대행사 담당자 접수 링크가 서류함에 업로드되었습니다.</em>
+                `;
+            } else if (prompt.includes("주거") || prompt.includes("집")) {
+                responseText = `
+                    <strong>[독일 법인 주거지원 지원 규정]</strong><br><br>
+                    · 지원 한도: 월 최대 2,100 EUR (가족 동반 기준)<br>
+                    · 정착 지원금: 최초 1회 1,500,000원 지급<br>
+                    · 주거 계약 전 본사 HR 승인 절차가 필요합니다.<br>
+                    관련 '독일 리얼티 파트너' 부동산 추천 사이트를 확인하시겠습니까?
+                `;
+            } else if (prompt.includes("이사") || prompt.includes("이삿짐")) {
+                responseText = `
+                    <strong>[이사화물 지원 기준]</strong><br><br>
+                    · CBM 한도: 20ft 컨테이너 1대 지원 (약 28 CBM)<br>
+                    · 지정 협력사: CJ대한통운 글로벌이전팀<br>
+                    · 방문 견적 신청 가능 기간: 출국 30일 전부터 가능
+                `;
+            } else {
+                responseText = `
+                    문의해주신 내용("<strong>${prompt}</strong>")에 대한 관련 FSE 규정 및 가이드를 확인했습니다.<br><br>
+                    추가적인 세부 서식이나 개별 케이스 문의는 글로벌 HR 운영팀 담당자(내선 4521)에게 전달 시 자동 연결됩니다.
+                `;
+            }
+
+            const botHtml = `
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                        AI
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 max-w-lg text-slate-700 leading-relaxed text-sm">
+                        ${responseText}
+                    </div>
+                </div>
+            `;
+            chatBox.insertAdjacentHTML('beforeend', botHtml);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
+
+
